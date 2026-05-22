@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EyeTrack Mouse — Control Your Screen With Your Eyes</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loading-screen">
+  <div class="load-inner">
+    <div class="eye-logo">
+      <div class="eye-outer"><div class="eye-inner"><div class="pupil"></div></div></div>
+    </div>
+    <h1>EyeTrack Mouse</h1>
+    <p>Loading face detection model...</p>
+    <div class="load-bar"><div class="load-fill" id="load-fill"></div></div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" class="hidden">
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <div class="eye-icon">👁</div>
+      <span>EyeTrack Mouse</span>
+    </div>
+    <div class="status-bar">
+      <span class="status-dot" id="status-dot"></span>
+      <span id="status-text">Initializing...</span>
+    </div>
+    <button id="settings-btn">⚙ Settings</button>
+  </header>
+
+  <!-- VIDEO FEED -->
+  <div id="video-container">
+    <video id="webcam" autoplay playsinline muted></video>
+    <canvas id="face-canvas"></canvas>
+    <div id="gaze-indicator"></div>
+    <div class="video-label">📷 Live Camera Feed</div>
+  </div>
+
+  <!-- DWELL CURSOR (follows gaze on screen) -->
+  <div id="dwell-cursor">
+    <svg viewBox="0 0 60 60">
+      <circle class="dwell-ring" cx="30" cy="30" r="25" />
+      <circle class="dwell-fill" cx="30" cy="30" r="8" />
+    </svg>
+    <div class="dwell-timer" id="dwell-timer">2.0s</div>
+  </div>
+
+  <!-- DEMO ZONE -->
+  <div id="demo-zone">
+    <h2>🎯 Gaze Demo Zone — Look at buttons to click them</h2>
+    <p class="hint">Stare at any button for <strong>2 seconds</strong> to click it</p>
+    <div class="demo-buttons">
+      <button class="demo-btn" data-action="red">🔴 Red</button>
+      <button class="demo-btn" data-action="green">🟢 Green</button>
+      <button class="demo-btn" data-action="blue">🔵 Blue</button>
+      <button class="demo-btn" data-action="alert">🔔 Alert</button>
+      <button class="demo-btn" data-action="reset">🔄 Reset</button>
+    </div>
+    <div id="demo-output">Waiting for gaze input...</div>
+  </div>
+
+  <!-- STATS PANEL -->
+  <div id="stats-panel">
+    <div class="stat-card">
+      <div class="stat-val" id="stat-fps">0</div>
+      <div class="stat-label">FPS</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" id="stat-clicks">0</div>
+      <div class="stat-label">Clicks</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" id="stat-gaze-x">0</div>
+      <div class="stat-label">Gaze X</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" id="stat-gaze-y">0</div>
+      <div class="stat-label">Gaze Y</div>
+    </div>
+  </div>
+
+  <!-- SETTINGS PANEL -->
+  <div id="settings-panel" class="hidden">
+    <h3>⚙ Settings</h3>
+    <label>Dwell Time (seconds)
+      <input type="range" id="dwell-time" min="0.5" max="5" step="0.5" value="2">
+      <span id="dwell-time-val">2.0s</span>
+    </label>
+    <label>Cursor Smoothing
+      <input type="range" id="smoothing" min="1" max="10" step="1" value="5">
+      <span id="smoothing-val">5</span>
+    </label>
+    <label>
+      <input type="checkbox" id="enable-click" checked>
+      Enable Dwell Click
+    </label>
+    <label>
+      <input type="checkbox" id="enable-real-mouse" checked>
+      Move Real Mouse Cursor
+    </label>
+    <button id="close-settings">Close</button>
+  </div>
+
+</div>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+<script src="js/eyetrack.js"></script>
+</body>
+</html>
